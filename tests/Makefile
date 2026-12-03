@@ -55,6 +55,10 @@ else
 	FLAGS += -O0 -ggdb
 endif
 
+ifeq ($(CXX), g++)
+  FLAGS := $(FLAGS) -Wno-deprecated-openmp -Wno-deprecated-declarations
+endif
+
 ifeq ($(OUTPUT_INSTRUMENT),yes)
 	FLAGS += -DOPDI_OMP_LOGIC_INSTRUMENT=1 -DOUTPUT_INSTRUMENT
 endif
